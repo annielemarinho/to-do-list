@@ -51,13 +51,13 @@ app.post("/todos", async function (req, res) {
         })
     }
 
-    if (deadline !== undefined && typeof deadline !== "string") {
+    if (deadline !== undefined && deadline !== null && typeof deadline !== "string") {
         return res.status(400).json({
             error: 'O prazo deve ser um texto'
         })
     }
 
-    if (deadline) {
+    if (deadline !== undefined && deadline !== null) {
         const deadlinePattern = /^\d{4}-\d{2}-\d{2}$/;
         if (!deadlinePattern.test(deadline)) {
             return res.status(400).json({
