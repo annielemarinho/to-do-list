@@ -1,5 +1,7 @@
 require('dotenv').config()
-const {Pool} = require('pg')
+const {Pool, types} = require('pg')
+
+types.setTypeParser(types.builtins.DATE, (val) => val);
 
 const pool = new Pool({
   host: process.env.DB_HOST,
