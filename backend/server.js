@@ -1,9 +1,7 @@
 const pool = require('./db.js')
 const express = require("express")
-const crypto = require("node:crypto")
 const app = express()
 const port = 3001
-const todos = []
 const allowedPriorities = ["low", "medium", "high"];
 const allowedCategories = ["none", "studies", "work", "personal"];
 
@@ -257,5 +255,5 @@ app.patch("/todos/:id", async function (req, res) {
 });
 
 app.listen(port, () => {
-    console.log("Servidor rodando na porta 3001");
+    console.log(`Servidor rodando na porta ${port}`);
 })
